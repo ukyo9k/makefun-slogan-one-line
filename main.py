@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""One-line slogan entry for the make.fun bounty
-"One-Line Slogan for make.fun — Best Line Wins $2".
+"""One-line slogan entry for make.fun.
 
-Writes a single slogan line to /output/entry.txt.
-Standard library only; no network, no input files, no secrets.
+Writes the slogan exactly as specified to /output/entry.txt.
 """
 
 import os
 
-SLOGAN = "Build. Compete. Get paid. make.fun."
+ENTRY_TEXT = "Build. Compete. Get paid. make.fun."
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def get_entry_text() -> str:
+    """Return the slogan exactly as specified (35 chars, no newline)."""
+    text = ENTRY_TEXT.strip()
+    assert len(text) == 35, f"entry must be 35 chars, got {len(text)}"
+    return text
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(SLOGAN)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(get_entry_text())
 
 
 if __name__ == "__main__":
